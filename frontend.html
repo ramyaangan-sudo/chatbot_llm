@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVYA Physics Tutor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #667eea;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #4a5568;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .card-header h3 {
+            color: #2d3748;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .response-box {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .response-content {
+            line-height: 1.8;
+        }
+
+        .response-content p {
+            margin-bottom: 15px;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loader i {
+            font-size: 2rem;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .pdf-list {
+            list-style: none;
+        }
+
+        .pdf-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #edf2f7;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .pdf-item:hover {
+            background: #e2e8f0;
+        }
+
+        .pdf-item i {
+            color: #e53e3e;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #edf2f7;
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .api-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #48bb78;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>NOVYA Physics Tutor</h1>
+            </div>
+            <p class="subtitle">AI-powered physics content creation system using your PDF materials</p>
+            <div class="api-status">
+                <div class="status-dot"></div>
+                <span>API Connected: http://localhost:8000</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Ask Questions Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Ask Physics Questions</h3>
+                </div>
+                <div class="form-group">
+                    <label for="question"><i class="fas fa-graduation-cap"></i> Enter your physics question:</label>
+                    <textarea id="question" placeholder="Example: Explain Newton's laws of motion, What is electricity?, How do chemical reactions work?"></textarea>
+                </div>
+                <button class="btn" onclick="askQuestion()">
+                    <i class="fas fa-paper-plane"></i> Ask Question
+                </button>
+                <div class="loader" id="questionLoader">
+                    <i class="fas fa-spinner"></i>
+                    <p>Processing your question...</p>
+                </div>
+                <div class="response-box" id="answerResponse" style="display: none;">
+                    <div class="response-header">
+                        <h4><i class="fas fa-robot"></i> Nova's Answer</h4>
+                        <small id="answerModel"></small>
+                    </div>
+                    <div class="response-content" id="answerContent"></div>
+                </div>
+            </div>
+
+            <!-- Generate Quiz Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Generate Quiz</h3>
+                </div>
+                <div class="form-group">
+                    <label for="quizTopic"><i class="fas fa-book"></i> Topic:</label>
+                    <input type="text" id="quizTopic" placeholder="gravity, electricity, magnetism, chemical reactions">
+                </div>
+                <div class="form-group">
+                    <label for="difficulty"><i class="fas fa-chart-line"></i> Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="generateQuiz()">
+                    <i class="fas fa-magic"></i> Generate Quiz
+                </button>
+                <div class="loader" id="quizLoader">
+                    <i class="fas fa-spinner"></i>
+                    <p>Creating quiz...</p>
+                </div>
+                <div class="response-box" id="quizResponse" style="display: none;">
+                    <div class="response-header">
+                        <h4><i class="fas fa-question-circle"></i> Physics Quiz</h4>
+                        <small id="quizDifficulty"></small>
+                    </div>
+                    <div class="response-content" id="quizContent"></div>
+                </div>
+            </div>
+
+            <!-- Search PDFs Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-search"></i>
+                    <h3>Search Physics PDFs</h3>
+                </div>
+                <div class="form-group">
+                    <label for="searchQuery"><i class="fas fa-search"></i> Search term:</label>
+                    <input type="text" id="searchQuery" placeholder="newton, electricity, chemical, light">
+                </div>
+                <button class="btn" onclick="searchPDFs()">
+                    <i class="fas fa-search"></i> Search PDFs
+                </button>
+                <div class="loader" id="searchLoader">
+                    <i class="fas fa-spinner"></i>
+                    <p>Searching PDFs...</p>
+                </div>
+                <div class="response-box" id="searchResponse" style="display: none;">
+                    <div class="response-header">
+                        <h4><i class="fas fa-file-pdf"></i> Search Results</h4>
+                        <small id="resultCount"></small>
+                    </div>
+                    <div class="response-content" id="searchContent"></div>
+                </div>
+            </div>
+
+            <!-- System Info Card -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>System Information</h3>
+                </div>
+                <button class="btn" onclick="loadSystemInfo()" style="width: 100%; margin-bottom: 20px;">
+                    <i class="fas fa-sync-alt"></i> Refresh System Status
+                </button>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="pdfCount">0</span>
+                        <span class="stat-label">PDF Files</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="chunkCount">0</span>
+                        <span class="stat-label">Content Chunks</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="modelType">Local</span>
+                        <span class="stat-label">AI Model</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="apiStatus">Online</span>
+                        <span class="stat-label">API Status</span>
+                    </div>
+                </div>
+                <div class="response-box" style="margin-top: 20px;">
+                    <h4 style="margin-bottom: 15px;"><i class="fas fa-list"></i> Available PDFs</h4>
+                    <ul class="pdf-list" id="pdfList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>NOVYA Physics Content Creation System | Powered by FastAPI & AI</p>
+            <p>API: http://localhost:8000 | Docs: <a href="http://localhost:8000/docs" style="color: white;">/docs</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemInfo();
+        });
+
+        async function loadSystemInfo() {
+            try {
+                // Load health status
+                const healthRes = await fetch(`${API_BASE}/health`);
+                const health = await healthRes.json();
+                
+                // Load PDF list
+                const pdfsRes = await fetch(`${API_BASE}/list-pdfs`);
+                const pdfs = await pdfsRes.json();
+                
+                // Load PDF stats
+                const statsRes = await fetch(`${API_BASE}/pdf-stats`);
+                const stats = await statsRes.json();
+                
+                // Update UI
+                document.getElementById('pdfCount').textContent = pdfs.count || 0;
+                document.getElementById('chunkCount').textContent = stats.chunk_count || health.documents || 0;
+                document.getElementById('modelType').textContent = health.model || 'Local';
+                document.getElementById('apiStatus').textContent = health.status === 'healthy' ? 'Online' : 'Offline';
+                
+                // Update PDF list
+                const pdfList = document.getElementById('pdfList');
+                pdfList.innerHTML = '';
+                
+                if (pdfs.pdfs && pdfs.pdfs.length > 0) {
+                    pdfs.pdfs.forEach(pdf => {
+                        const li = document.createElement('li');
+                        li.className = 'pdf-item';
+                        li.innerHTML = `
+                            <i class="fas fa-file-pdf"></i>
+                            <div>
+                                <strong>${pdf.name}</strong>
+                                <div style="font-size: 0.8rem; color: #666;">${(pdf.size_kb || 0).toFixed(1)} KB</div>
+                            </div>
+                        `;
+                        pdfList.appendChild(li);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading system info:', error);
+            }
+        }
+
+        async function askQuestion() {
+            const question = document.getElementById('question').value.trim();
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+
+            const loader = document.getElementById('questionLoader');
+            const responseBox = document.getElementById('answerResponse');
+            const answerContent = document.getElementById('answerContent');
+            const answerModel = document.getElementById('answerModel');
+
+            // Show loader
+            loader.style.display = 'block';
+            responseBox.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/ask`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ question: question })
+                });
+
+                const data = await response.json();
+                
+                // Hide loader, show response
+                loader.style.display = 'none';
+                
+                if (data.success) {
+                    answerModel.textContent = `Model: ${data.model}`;
+                    answerContent.innerHTML = formatAnswer(data.explanation);
+                    responseBox.style.display = 'block';
+                } else {
+                    answerContent.innerHTML = `<p style="color: #e53e3e;">Error: ${data.error || 'Unknown error'}</p>`;
+                    responseBox.style.display = 'block';
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                answerContent.innerHTML = `<p style="color: #e53e3e;">Network error: ${error.message}</p>`;
+                responseBox.style.display = 'block';
+            }
+        }
+
+        async function generateQuiz() {
+            const topic = document.getElementById('quizTopic').value.trim();
+            const difficulty = document.getElementById('difficulty').value;
+
+            if (!topic) {
+                alert('Please enter a topic');
+                return;
+            }
+
+            const loader = document.getElementById('quizLoader');
+            const responseBox = document.getElementById('quizResponse');
+            const quizContent = document.getElementById('quizContent');
+            const quizDifficulty = document.getElementById('quizDifficulty');
+
+            loader.style.display = 'block';
+            responseBox.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/quiz`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        topic: topic, 
+                        difficulty: difficulty 
+                    })
+                });
+
+                const data = await response.json();
+                loader.style.display = 'none';
+                
+                if (data.success) {
+                    quizDifficulty.textContent = `Difficulty: ${data.difficulty}`;
+                    quizContent.innerHTML = formatQuiz(data.quiz);
+                    responseBox.style.display = 'block';
+                } else {
+                    quizContent.innerHTML = `<p style="color: #e53e3e;">Error: ${data.error || 'Unknown error'}</p>`;
+                    responseBox.style.display = 'block';
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                quizContent.innerHTML = `<p style="color: #e53e3e;">Network error: ${error.message}</p>`;
+                responseBox.style.display = 'block';
+            }
+        }
+
+        async function searchPDFs() {
+            const query = document.getElementById('searchQuery').value.trim();
+            if (!query) {
+                alert('Please enter a search term');
+                return;
+            }
+
+            const loader = document.getElementById('searchLoader');
+            const responseBox = document.getElementById('searchResponse');
+            const searchContent = document.getElementById('searchContent');
+            const resultCount = document.getElementById('resultCount');
+
+            loader.style.display = 'block';
+            responseBox.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/search/${encodeURIComponent(query)}`);
+                const data = await response.json();
+                
+                loader.style.display = 'none';
+                
+                if (data.success) {
+                    resultCount.textContent = `Found ${data.count} results`;
+                    searchContent.innerHTML = formatSearchResults(data.results);
+                    responseBox.style.display = 'block';
+                } else {
+                    searchContent.innerHTML = `<p style="color: #e53e3e;">No results found</p>`;
+                    responseBox.style.display = 'block';
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                searchContent.innerHTML = `<p style="color: #e53e3e;">Network error: ${error.message}</p>`;
+                responseBox.style.display = 'block';
+            }
+        }
+
+        function formatAnswer(text) {
+            // Convert markdown-like formatting to HTML
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/^\s*<\/p>/, '')
+                .replace(/\d+\.\s+(.*?)(?=\n\d+\.|$)/gs, '<li>$1</li>')
+                .replace(/(<li>.*?<\/li>)/gs, '<ul>$1</ul>')
+                .replace(/<p><ul>/g, '<ul>')
+                .replace(/<\/ul><\/p>/g, '</ul>');
+        }
+
+        function formatQuiz(quizText) {
+            return quizText
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>')
+                .replace(/Question:/g, '<strong>Question:</strong>')
+                .replace(/Options:/g, '<br><strong>Options:</strong>')
+                .replace(/Answer:/g, '<br><strong>Answer:</strong>')
+                .replace(/Explanation:/g, '<br><strong>Explanation:</strong>');
+        }
+
+        function formatSearchResults(results) {
+            if (!results || results.length === 0) {
+                return '<p>No results found</p>';
+            }
+
+            let html = '';
+            results.forEach((result, index) => {
+                html += `
+                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <strong>Result ${index + 1}</strong>
+                            <small style="color: #667eea;">Score: ${result.score.toFixed(3)}</small>
+                        </div>
+                        <div style="color: #4a5568; font-size: 0.95rem;">
+                            ${result.content.substring(0, 200)}...
+                        </div>
+                        <div style="font-size: 0.85rem; color: #718096; margin-top: 5px;">
+                            Source: ${result.metadata.source || 'Unknown'}
+                        </div>
+                    </div>
+                `;
+            });
+            return html;
+        }
+
+        // Auto-refresh system info every 30 seconds
+        setInterval(loadSystemInfo, 30000);
+    </script>
+</body>
+</html>
